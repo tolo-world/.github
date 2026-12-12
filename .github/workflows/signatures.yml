@@ -1,0 +1,19 @@
+# Garde de signature des commits poussés sur main (FUS SIGN-PR-DEV) : la porte de tolo-build revérifie le run, lit la
+# plage du push chez GitHub et juge les signatures avec allowed_signers de l'hôte ; aucune clé ici.
+# Appelant : .github/workflows/signatures.yml (on: push: branches: [main]) du dépôt servi par la porte.
+name: signatures
+
+on:
+  workflow_call:
+
+# Pas de concurrency : jamais cancel-in-progress (un run annulé laisserait sa plage au balayage).
+permissions:
+  contents: read
+
+jobs:
+  signatures:
+    runs-on: tolo-build
+    timeout-minutes: 16
+    steps:
+      - name: Signatures de la plage poussée
+        run: tolo-gate commits
