@@ -6,13 +6,14 @@ name: signatures
 on:
   workflow_call:
 
+# Pas de concurrency : jamais cancel-in-progress (un run annulé laisserait sa plage au balayage).
 permissions:
   contents: read
 
 jobs:
   signatures:
     runs-on: tolo-build
-    timeout-minutes: 5
+    timeout-minutes: 16
     steps:
       - name: Signatures de la plage poussée
         run: tolo-gate commits
