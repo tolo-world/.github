@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   signatures:
-    runs-on: tolo-build
+    runs-on: tolo-build-court
     timeout-minutes: 16
     steps:
       - name: Signatures de la plage poussée
